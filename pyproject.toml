@@ -1,0 +1,62 @@
+[project]
+name = "pipecat-quickstart"
+version = "0.1.0"
+description = "Quickstart example for building voice AI bots with Pipecat"
+requires-python = ">=3.10"
+dependencies = [
+    "pipecat-ai[webrtc,whisper,silero,openai,runner]>=0.0.102; platform_system == 'Windows'",
+    "pipecat-ai[webrtc,daily,whisper,silero,openai,runner]>=0.0.102; platform_system != 'Windows'",
+    "pipecat-ai-cli",
+    "piper-tts[http]",
+    # MERaLiON SER dependencies
+    "transformers>=4.35.0",
+    "torch>=2.0.0",
+    "torchaudio>=2.0.0",
+    "torchvision>=0.27.0",
+    "soundfile>=0.12.0",
+    "numpy>=1.24.0",
+    "omegaconf>=2.3.0",
+    "peft>=0.5.0",
+    "huggingface_hub[hf_xet]>=0.17.0",  # Faster downloads
+    # SER (superb/wav2vec2-base-superb-er) ONNX export and inference
+    "optimum[onnxruntime]>=1.16.0",
+    # Required by torch.onnx in PyTorch 2.x (not pulled in automatically)
+    "onnxscript>=0.1.0",
+    "openpyxl>=3.1.5",
+    "pandas>=2.3.3",
+    "psutil>=7.2.2",
+    # SFT fine-tuning (Unsloth itself is GPU-only and installed on the server via
+    # sbatch, not here). trl provides SFTTrainer + completion_only_loss; it also
+    # pulls `datasets`, used by the training data pipeline. CPU-installable so the
+    # local smoke test (training/smoke_test.py) can run Stages 5-6.
+    "trl>=0.21.0",
+    "dill>=0.4.1",
+]
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.404,<2",
+    "ruff>=0.12.11,<1",
+]
+# GPU-only: installed from source with CUDA by sbatch_scripts/sbatchInferLocal.sh
+# Do NOT run `uv sync --group gpu` — it will install the CPU wheel from PyPI.
+# The sbatch script handles the CUDA build automatically.
+gpu = [
+    "llama-cpp-python>=0.3.0",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+torchaudio = { index = "pytorch-cu126" }
+torchvision = { index = "pytorch-cu126" }
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.ruff]
+line-length = 100
+[tool.ruff.lint]
+select = ["I"]
+
