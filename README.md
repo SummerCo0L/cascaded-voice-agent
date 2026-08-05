@@ -1,4 +1,4 @@
-# Cascaded STT–SER–LLM–TTS Voice Agent implemented using Pipecat
+# Cascaded STT–SER–LLM–TTS Voice Agent implemented for Classroom Presentation
 
 This is the local demo for a cascaded voice agent designed to simulate an audience Q&A session after a student oral presentation. The agent plays the role of a virtual audience member: it listens to the presenter, asks one grounded follow-up question, probes vague answers, and closes the exchange at the right moment — following a structured four-state dialogue policy enforced through LoRA fine-tuning on a purpose-built dataset.
 
