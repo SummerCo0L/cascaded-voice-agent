@@ -8,8 +8,6 @@ What makes it distinct from a plain chat bot:
 - **Policy-driven dialogue** — the LLM is fine-tuned to reliably follow a finite-state conversation policy, not just generate fluent text.
 - **Fully local, no API keys** — the entire pipeline (STT, SER, LLM, TTS) runs on CPU with no cloud dependency, targeting the memory constraints of standalone VR headsets.
 
-The recommended model is **Granite 4.1-3B** (Q4_K_M quantised), which achieves 89% policy adherence and stable multi-turn latency on CPU.
-
 ## Pipeline
 
 ```
