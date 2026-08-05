@@ -130,11 +130,14 @@ uv run scripts/export_meralion_ser_model.py
 Key `.env` settings:
 
 ```ini
+# Point to your running llama-server instance
 LLAMACPP_BASE_URL=http://127.0.0.1:8080/v1
-LLAMACPP_MODEL=granite
-LLAMACPP_SYSTEM_PROMPT_FILE=prompt/PROMPT_TEMPLATE_v5.md
+
+# v5_fewshots for base/untuned models; v5_slim for fine-tuned models
+LLAMACPP_SYSTEM_PROMPT_FILE=prompt/PROMPT_TEMPLATE_v5_fewshots.md
+
+# Set to false to disable emotion recognition
 SER_ENABLED=true
-SER_MODEL=meralion
 ```
 
 ---
